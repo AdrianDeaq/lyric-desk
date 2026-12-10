@@ -40,3 +40,11 @@ npm start
 ```
 
 ### Enjoy!!! :P
+
+
+Preview:
+<img width="466" height="744" alt="image" src="https://github.com/user-attachments/assets/7f76dd51-c99a-45c2-822d-cdbc2d087032" />
+
+<img width="457" height="707" alt="image" src="https://github.com/user-attachments/assets/74afe6b6-2f67-4c83-bf25-deac15778055" />
+
+<img width="1083" height="810" alt="image" src="https://github.com/user-attachments/assets/1ad2183f-32fa-4d82-8849-8a4587171c1b" />
