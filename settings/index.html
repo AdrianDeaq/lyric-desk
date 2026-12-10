@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>Lyric Desk</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Lyric language</h1>
+      <div id="langs" role="radiogroup" aria-label="Lyric language">
+        <button role="radio" data-lang="en"><span class="big">English</span><span class="sub">en</span></button>
+        <button role="radio" data-lang="vi"><span class="big">Tiếng Việt</span><span class="sub">vi</span></button>
+        <button role="radio" data-lang="zh"><span class="big">中文</span><span class="sub">zh</span></button>
+      </div>
+    </section>
+
+    <section class="row">
+      <label for="enabled">Lyric box</label>
+      <button id="enabled" class="switch" role="switch" aria-checked="true"><i></i></button>
+    </section>
+
+    <section class="row">
+      <label for="theme">Dark mode</label>
+      <button id="theme" class="switch" role="switch" aria-checked="false"><i></i></button>
+    </section>
+
+    <section class="block">
+      <h1>Import</h1>
+      <div class="import">
+        <input id="url" type="text" placeholder="Paste a YouTube link (or direct mp3 link)" spellcheck="false">
+        <button id="import" class="btn">Import</button>
+      </div>
+      <progress id="prog" max="100" hidden></progress>
+      <p id="status" class="hint"></p>
+      <p id="tools" class="hint warn" hidden></p>
+    </section>
+
+    <section class="block">
+      <h1>Library</h1>
+      <ul id="library"></ul>
+      <p id="empty" class="hint">Nothing imported yet.</p>
+    </section>
+
+    <section class="block">
+      <h1>Colours</h1>
+      <div class="color"><label for="c-highlight">Highlighted line (now playing)</label><input type="color" id="c-highlight" data-key="colorHighlight"></div>
+      <div class="color"><label for="c-normal">Normal lines</label><input type="color" id="c-normal" data-key="colorNormal"></div>
+      <div class="color"><label for="c-seek">Time line</label><input type="color" id="c-seek" data-key="colorSeek"></div>
+      <button id="reset-colors" class="btn ghost">Reset colours</button>
+    </section>
+
+    <p class="hint">Tip: double-click the lyric box to play / pause.</p>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

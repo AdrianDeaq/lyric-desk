@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; media-src 'self' lyric:">
+  <title>Lyric Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="box">
+    <div id="lyrics">
+      <p class="line prev" id="prev"></p>
+      <p class="line current" id="current"></p>
+      <p class="line next" id="next"></p>
+    </div>
+    <div id="seek"><div id="track"><div id="knob"></div></div></div>
+
+    <!-- 8 resize handles: only visible while the mouse is held down -->
+    <div class="h n" data-dir="n"></div><div class="h s" data-dir="s"></div>
+    <div class="h e" data-dir="e"></div><div class="h w" data-dir="w"></div>
+    <div class="h ne" data-dir="ne"></div><div class="h nw" data-dir="nw"></div>
+    <div class="h se" data-dir="se"></div><div class="h sw" data-dir="sw"></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

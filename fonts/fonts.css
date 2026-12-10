@@ -1,0 +1,37 @@
+/* Bundled lyric fonts, loaded by both windows.
+   - Family names start with "ld-" so they never clash with an installed font.
+   - unicode-range lists only the characters each font REALLY draws. Some of these fonts
+     contain empty (invisible) glyphs for accents, numbers or punctuation; with the range,
+     those characters are drawn by the default font instead of disappearing. */
+@font-face {
+  font-family: "ld-geosans-light"; src: url("geosans-light.ttf") format("truetype");
+  unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+152-153, U+160-161, U+178, U+192, U+2C6, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2219, U+E000-E009, U+E00B;
+}
+@font-face {
+  font-family: "ld-happy-school"; src: url("happy-school.ttf") format("truetype");
+  unicode-range: U+20-22, U+24-29, U+2B-3A, U+3D, U+3F, U+41-5A, U+61-7A, U+A0, U+E000-E001, U+E003-E009;
+}
+@font-face {
+  font-family: "ld-hillos"; src: url("hollow-knight.otf") format("opentype");
+  unicode-range: U+20-22, U+2C, U+2E, U+3F, U+41-5F, U+61-7A, U+A0, U+C0-C5, U+C7-CF, U+D1-D6, U+D8-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F8-FD, U+FF, U+178, U+201C-201D, U+F000-F002;
+}
+@font-face {
+  font-family: "ld-minecraft"; src: url("minecraft.otf") format("opentype");
+  unicode-range: U+20-5F, U+61-7E, U+A0-A4, U+A7, U+AB-AE, U+B1, U+B6-B8, U+BB, U+BF, U+C4-C7, U+D1, U+D8, U+DC, U+E0-E2, U+E5-E7, U+EA-EB, U+ED-EE, U+F1-F4, U+F6-FC, U+FF, U+192, U+3A9, U+2014, U+2022, U+2211, U+221A, U+221E, U+2248, U+2302, U+263A-263C, U+2640, U+2642, U+2660, U+2663, U+2665-2666;
+}
+@font-face {
+  font-family: "ld-monday-feelings"; src: url("monday-feelings.ttf") format("truetype");
+  unicode-range: U+20, U+41-5A, U+61-7A, U+A0;
+}
+@font-face {
+  font-family: "ld-bone"; src: url("bone-apa.ttf") format("truetype");
+  unicode-range: U+20, U+3F, U+41-5A, U+61-7A, U+A0;
+}
+@font-face {
+  font-family: "ld-cheeky-rabbit"; src: url("cheeky-rabbit.ttf") format("truetype");
+  unicode-range: U+20-7E, U+A0, U+A9, U+AD-AE, U+FC, U+37E;
+}
+@font-face {
+  font-family: "ld-chocolate-cookies"; src: url("chocolate-cookies.ttf") format("truetype");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+300-304, U+307-308, U+30A, U+30C, U+327, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2039-203A, U+2044, U+20A3-20A4, U+20A7, U+20AC, U+2116, U+2122, U+2202, U+2206, U+220F, U+2211-2212, U+2215, U+2219-221A, U+221E, U+222B, U+2248, U+2264-2265;
+}

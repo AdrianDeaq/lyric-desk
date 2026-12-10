@@ -1,0 +1,39 @@
+{
+  "name": "lyric-desk",
+  "version": "0.3.0",
+  "description": "A lyric widget that lives on your desktop background",
+  "author": "Lyric Desk",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "fetch-tools": "node scripts/fetch-tools.js --force",
+    "postinstall": "node scripts/fetch-tools.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.5.16",
+    "electron": "^33.0.0",
+    "electron-builder": "^26.0.0",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "build": {
+    "appId": "com.lyricdesk.app",
+    "productName": "Lyric Desk",
+    "files": ["**/*", "!bin/**", "!scripts/**", "!.github/**", "!dist/**"],
+    "extraResources": [{ "from": "bin", "to": "bin" }],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lyric Desk",
+      "runAfterFinish": true
+    },
+    "mac": { "target": "dmg", "category": "public.app-category.music", "icon": "build/icon.icns" }
+  }
+}

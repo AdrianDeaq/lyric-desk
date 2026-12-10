@@ -1,0 +1,58 @@
+:root {
+  --text-normal: #1a1a1a;      /* user-chosen "normal lyric" colour */
+  --text-highlight: #000000;   /* user-chosen "highlighted" colour  */
+  --seek-colour: #1a1a1a;      /* user-chosen "time line" colour    */
+  --border: #3b82f6;
+
+  --ghost: 0.3;                /* how faded the line that was just sung is (0.3 = 30%) */
+  --dur: .45s;                 /* how long one line change takes */
+  --glow: 0.35;                /* glow strength of the highlighted line (0 = no glow) */
+}
+:root[data-theme="dark"] { --text-normal: #cfcfcf; --text-highlight: #ffffff; --seek-colour: #cfcfcf; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif; user-select: none; }
+
+#box { position: absolute; inset: 0; padding: 14px 18px 12px; display: flex; flex-direction: column;
+  border: 1.5px dashed transparent; cursor: grab; }
+#box.active { border-color: var(--border); }          /* border appears on mouse down */
+#box.active .h { background: var(--border); }
+
+/* ---- lyrics: one tall stack that slides up as the song moves on ---- */
+#lyrics { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+#stage { position: absolute; left: 0; right: 0; top: 0;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform var(--dur) cubic-bezier(.25, .8, .25, 1); will-change: transform; }
+
+.line { margin: 0; line-height: 1.2; font-size: 22px; font-weight: 400;
+  /* --lyric-font is set by the font picker; letters a font lacks fall back to the fonts after it */
+  font-family: var(--lyric-font, "Segoe UI"), "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;                                /* never fake-bold a font that has no bold */
+  color: var(--text-normal); opacity: 0;               /* far-away lines are invisible */
+  transition: font-size var(--dur) ease, font-weight var(--dur) ease, color var(--dur) ease,
+              opacity var(--dur) ease, text-shadow var(--dur) ease; }
+.line.prev { opacity: var(--ghost); }                  /* the line just sung: ghost mode */
+.line.next { opacity: 1; }                             /* the line coming up: normal */
+.line.cur  { font-size: 40px; font-weight: 700; color: var(--text-highlight); opacity: 1;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--text-highlight) calc(var(--glow) * 100%), transparent); }
+
+/* used by the script to jump without animating */
+#stage.snap, #stage.snap .line { transition: none !important; }
+
+#seek { height: 28px; display: flex; align-items: center; cursor: pointer; }
+#track { position: relative; width: 100%; height: 4px; background: var(--seek-colour); border-radius: 2px; }
+#knob { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--seek-colour); }
+
+.h { position: absolute; width: 8px; height: 8px; background: transparent; }
+.n  { top: -4px;  left: 50%; margin-left: -4px; cursor: ns-resize; }
+.s  { bottom: -4px; left: 50%; margin-left: -4px; cursor: ns-resize; }
+.e  { right: -4px; top: 50%; margin-top: -4px; cursor: ew-resize; }
+.w  { left: -4px;  top: 50%; margin-top: -4px; cursor: ew-resize; }
+.ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+.nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.se { bottom: -4px; right: -4px; cursor: nwse-resize; }
+/* bigger invisible hit area so edges are easy to grab */
+.h::after { content: ""; position: absolute; inset: -6px; }
