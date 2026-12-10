@@ -1,22 +1,41 @@
-# Lyric Desk – step 2 (one-install version)
+# Setup & Installation
 
-Users install ONE thing (Windows .exe / Mac .dmg). yt-dlp, ffmpeg and deno are bundled inside; yt-dlp self-updates daily.
+### 1. Install Node.js
 
-## Develop
-    npm install        # also downloads yt-dlp + deno + ffmpeg into ./bin for your OS
-    npm start
-If tools are missing: `npm run fetch-tools`.
+Install one of the following Node.js versions:
 
-## Build the installers
-    npm run dist       # builds for the OS you are on -> ./dist
-Windows installer needs a Windows machine, the Mac dmg needs a Mac. No Mac? Push the project to GitHub:
-.github/workflows/build.yml builds both and you download them from the Actions tab.
+- Node.js v22
+- Node.js v24
+- Node.js v26
 
-## Notes
-- Installers are unsigned. Windows SmartScreen: "More info" -> "Run anyway". Mac: right-click the app -> Open (first time only).
-  Removing these warnings needs paid code-signing certificates.
-- Apple Silicon dmg only by default (Intel Macs need an Intel build runner).
-- desktopLevel.js on Mac is still untested.
+### 2. Open the Terminal
 
-## Use
-Settings > Import > paste a YouTube link. ▶ in the library (or double-click the lyric box) plays/pauses.
+Open a terminal (PowerShell) inside the project folder containing `main.js` and other project files.
+
+### 3. Install Dependencies
+
+Run the following commands in order:
+
+```powershell
+npm install
+```
+
+Remove the existing Electron distribution:
+
+```powershell
+Remove-Item -Recurse -Force node_modules\electron\dist -ErrorAction SilentlyContinue
+```
+
+Reinstall Electron using Node.js v22:
+
+```powershell
+npx -y node@22 node_modules/electron/install.js
+```
+
+### 4. Start the Application
+
+```powershell
+npm start
+```
+
+### Enjoy!!! :P
